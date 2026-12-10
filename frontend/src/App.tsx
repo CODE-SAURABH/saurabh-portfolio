@@ -2,8 +2,16 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { PublicLayout } from './components/layout/PublicLayout'
 import { AuthProvider } from './features/admin/AuthContext'
 import { ProtectedRoute } from './features/admin/ProtectedRoute'
+import About from './pages/About'
+import Contact from './pages/Contact'
+import Experience from './pages/Experience'
 import Home from './pages/Home'
-import { NotFoundPage, StubPage } from './pages/StubPage'
+import Lab from './pages/Lab'
+import LabNote from './pages/LabNote'
+import ProjectDetail from './pages/ProjectDetail'
+import Projects from './pages/Projects'
+import Resume from './pages/Resume'
+import { NotFoundPage } from './pages/StubPage'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import AdminExperience from './pages/admin/AdminExperience'
 import AdminLayout from './pages/admin/AdminLayout'
@@ -58,104 +66,14 @@ const router = createBrowserRouter([
     element: <PublicLayout />,
     children: [
       { index: true, element: <Home /> },
-      {
-        path: 'about',
-        element: (
-          <StubPage
-            eyebrow="About / The human layer"
-            title={
-              <>
-                Curious about the <span className="accent">how.</span>
-              </>
-            }
-            lede="The longer story: education, the move into software, and the questions that keep pulling me toward AI."
-          />
-        ),
-      },
-      {
-        path: 'experience',
-        element: (
-          <StubPage
-            eyebrow="Experience / The path so far"
-            title={
-              <>
-                Foundations, then <span className="accent">practice.</span>
-              </>
-            }
-            lede="A clear timeline of the roles, responsibilities, and lessons that shaped how I work."
-          />
-        ),
-      },
-      {
-        path: 'projects',
-        element: (
-          <StubPage
-            eyebrow="Work / Selected projects"
-            title={
-              <>
-                Built to be <span className="accent">understood.</span>
-              </>
-            }
-            lede="Case studies across AI systems, computer vision, developer tooling, and product concepts."
-          />
-        ),
-      },
-      {
-        path: 'projects/:slug',
-        element: (
-          <StubPage
-            eyebrow="Work / Case study"
-            title={
-              <>
-                The problem, approach, and <span className="accent">trade-offs.</span>
-              </>
-            }
-            lede="A closer look at the decisions behind the project, what worked, and what comes next."
-          />
-        ),
-      },
-      {
-        path: 'lab',
-        element: (
-          <StubPage
-            eyebrow="Lab / Notes and experiments"
-            title={
-              <>
-                Thinking out loud<span className="accent">.</span>
-              </>
-            }
-            lede="Short engineering notes, experiments, and the questions currently on my desk."
-          />
-        ),
-      },
-      {
-        path: 'resume',
-        element: (
-          <StubPage
-            eyebrow="Resume / The short version"
-            title={
-              <>
-                Experience, skills, and <span className="accent">signal.</span>
-              </>
-            }
-            lede="A concise overview of my background, with a downloadable copy when the final content lands."
-          />
-        ),
-      },
-      {
-        path: 'contact',
-        element: (
-          <StubPage
-            eyebrow="Contact / Start a conversation"
-            title={
-              <>
-                Good work starts with a <span className="accent">question.</span>
-              </>
-            }
-            lede="The contact form, direct email, and response expectations will live here."
-          />
-        ),
-      },
+      { path: 'about', element: <About /> },
+      { path: 'experience', element: <Experience /> },
+      { path: 'projects', element: <Projects /> },
+      { path: 'projects/:slug', element: <ProjectDetail /> },
+      { path: 'lab', element: <Lab /> },
+      { path: 'lab/:slug', element: <LabNote /> },
+      { path: 'resume', element: <Resume /> },
+      { path: 'contact', element: <Contact /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

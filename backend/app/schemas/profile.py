@@ -1,10 +1,20 @@
 from datetime import datetime
+from typing import Any
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
 
-class ProfileFields(BaseModel):
+class ProfileOptionalFields(BaseModel):
+    @field_validator("email", mode="before", check_fields=False)
+    @classmethod
+    def blank_email_to_none(cls, value: Any) -> Any:
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
+
+class ProfileFields(ProfileOptionalFields):
     full_name: str = Field(min_length=1, max_length=120)
     headline: str = Field(min_length=1, max_length=200)
     bio: str | None = None
@@ -21,7 +31,7 @@ class ProfileReplace(ProfileFields):
     pass
 
 
-class ProfileUpdate(BaseModel):
+class ProfileUpdate(ProfileOptionalFields):
     full_name: str | None = Field(default=None, min_length=1, max_length=120)
     headline: str | None = Field(default=None, min_length=1, max_length=200)
     bio: str | None = None

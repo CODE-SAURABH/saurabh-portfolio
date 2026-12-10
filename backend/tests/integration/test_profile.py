@@ -14,15 +14,16 @@ client = TestClient(app)
 
 
 def make_profile(**overrides: object) -> Profile:
-    profile = Profile(
-        full_name="Saurabh Patil",
-        headline="AI / Software Engineer",
-        bio="Building useful systems.",
-        location="India / IST",
-        email="saurabh@example.com",
-        availability_note="Open to opportunities",
-        **overrides,
-    )
+    fields: dict[str, object] = {
+        "full_name": "Saurabh Patil",
+        "headline": "AI / Software Engineer",
+        "bio": "Building useful systems.",
+        "location": "India / IST",
+        "email": "saurabh@example.com",
+        "availability_note": "Open to opportunities",
+    }
+    fields.update(overrides)
+    profile = Profile(**fields)
     profile.id = uuid.uuid4()
     profile.updated_at = datetime.now(UTC)
     return profile
@@ -81,6 +82,15 @@ def test_public_profile_returns_profile() -> None:
     assert response.json()["data"]["email"] == "saurabh@example.com"
 
 
+def test_public_profile_treats_blank_email_as_missing() -> None:
+    override_db(make_profile(email=""))
+
+    response = client.get("/api/v1/profile")
+
+    assert response.status_code == 200
+    assert response.json()["data"]["email"] is None
+
+
 def test_public_profile_returns_404_when_missing() -> None:
     override_db(None)
 
@@ -121,6 +131,19 @@ def test_patch_updates_only_supplied_fields() -> None:
     assert response.json()["data"]["availability_note"] == "Exploring"
     assert response.json()["data"]["headline"] == "AI / Software Engineer"
     assert session.committed
+
+
+def test_patch_clears_blank_email() -> None:
+    override_db(make_profile())
+
+    response = client.patch(
+        "/api/v1/admin/profile",
+        headers=auth_headers(),
+        json={"email": ""},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["data"]["email"] is None
 
 
 def test_patch_rejects_null_required_field() -> None:

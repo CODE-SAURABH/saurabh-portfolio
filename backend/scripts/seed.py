@@ -48,9 +48,9 @@ def _seed_profile(session: Session) -> None:
                 "interface, and whether the result earns a place in someone's day."
             ),
             location="Maharashtra, India",
-            email="",
+            email=None,
             github_url="https://github.com/CODE-SAURABH",
-            linkedin_url="",
+            linkedin_url=None,
             availability_note="Open to opportunities",
         )
     )

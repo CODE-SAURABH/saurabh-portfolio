@@ -1,33 +1,9 @@
-import type { ReactNode } from 'react'
 import { ButtonLink } from '../components/ui/ButtonLink'
-
-interface StubPageProps {
-  eyebrow: string
-  title: ReactNode
-  lede: string
-}
-
-export function StubPage({ eyebrow, title, lede }: StubPageProps) {
-  return (
-    <section className="page-head">
-      <div className="container">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1>{title}</h1>
-        <p className="page-lede">{lede}</p>
-        <div className="placeholder">
-          <span className="card-label">In progress / next milestone</span>
-          <p>
-            This route is wired and ready. The full content for this page is scheduled for the next
-            build pass.
-          </p>
-          <ButtonLink to="/">Back home</ButtonLink>
-        </div>
-      </div>
-    </section>
-  )
-}
+import { usePageTitle } from '../hooks/usePageTitle'
 
 export function NotFoundPage() {
+  usePageTitle('Page not found')
+
   return (
     <section className="page-head">
       <div className="container">

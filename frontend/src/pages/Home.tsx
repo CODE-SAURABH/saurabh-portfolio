@@ -5,7 +5,9 @@ import { Pipeline } from '../components/home/Pipeline'
 import { ProjectCard } from '../components/home/ProjectCard'
 import { Ticker } from '../components/home/Ticker'
 import { ButtonLink } from '../components/ui/ButtonLink'
+import { PUBLIC_API_ENABLED } from '../config/api'
 import { featuredProjects as fallbackProjects, principles } from '../data/content'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { publicApi } from '../lib/publicApi'
 import type { Profile } from '../types/profile'
 import type {
@@ -39,10 +41,13 @@ function toProjectCard(project: PublicProject, index: number): Project {
 }
 
 export default function Home() {
+  usePageTitle('AI & Software Engineer')
   const [projects, setProjects] = useState<Project[]>(fallbackProjects)
   const [profile, setProfile] = useState<Profile | null>(null)
 
   useEffect(() => {
+    if (!PUBLIC_API_ENABLED) return
+
     let active = true
 
     publicApi
@@ -164,11 +169,11 @@ export default function Home() {
           </div>
 
           <div className="project-grid">
-            {projects.map((project, index) => (
+            {projects.map((project) => (
               <ProjectCard
                 key={project.slug}
                 project={project}
-                variant={index === 0 ? 'feature' : 'wide'}
+                variant={projects.length === 1 ? 'feature' : 'wide'}
               />
             ))}
           </div>
